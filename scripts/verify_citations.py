@@ -65,10 +65,65 @@ def norm(s):
     return re.sub(r"[\s,]", "", s)
 
 
+# 모든 마크다운 링크. 판례로 볼지는 check_precedents 에서 고른다.
+PREC = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
+PREC_URL = re.compile(r"law\.go\.kr/(?:LSW/(?:prec|detc)InfoP\.do|판례/)")  # detc = 헌법재판소 결정
+# 사건번호: 2012도14516, 2010다18829, 2019헌바1 등. "402조의2" 같은 조문은 걸리지 않게 사건부호를 한정한다.
+CASENO = re.compile(r"\d{2,4}(?:가단|가합|가소|드단|드합|고단|고합|고정|도|다|므|두|누|마|그|모|스|후|허|나|노|르|헌가|헌바|헌마|다카|도합)\d+")
+DATE = re.compile(r"(\d{4})[.\-]\s?(\d{1,2})[.\-]\s?(\d{1,2})")
+
+
+def prec_text(url):
+    """판례 페이지를 평문으로 돌려준다."""
+    if url not in _cache:
+        try:
+            scheme, rest = url.split("://", 1)
+            raw = fetch(scheme + "://" + urllib.parse.quote(rest, safe="/?=&%"))
+            raw = re.sub(r"<script.*?</script>|<style.*?</style>", "", raw, flags=re.S)
+            _cache[url] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+        except Exception as exc:
+            print(f"FETCH-FAIL {url}: {exc}")
+            _cache[url] = ""
+    return _cache[url]
+
+
+def check_precedents(path, no, line):
+    """판례 링크마다 링크 글자의 사건번호와 줄의 선고일이 판례 원문에 있는지 본다."""
+    bad = good = 0
+    links = [(lab, url) for lab, url in PREC.findall(line)
+             if PREC_URL.search(urllib.parse.unquote(url)) or CASENO.search(lab)]
+    for label, url in links:
+        where = f"{path.relative_to(ROOT)}:{no}"
+        page = norm(prec_text(url))
+        cases = CASENO.findall(label)
+        if not page:
+            print(f"MISSING {where} 판례 페이지를 못 읽음: {url}")
+            bad += 1
+            continue
+        wrong = [c for c in cases if c not in page]
+        if not cases:
+            print(f"CHECK   {where} 링크 글자에 사건번호가 없음: {label}")
+        if wrong:
+            print(f"MISSING {where} 판례 원문에 없는 사건번호: {', '.join(wrong)} ({url})")
+            bad += 1
+            continue
+        if len(links) == 1:
+            dates = [f"{y}.{int(m)}.{int(d)}." for y, m, d in DATE.findall(line.replace(url, ""))]
+            off = [d for d in dates if d not in page]
+            if off:
+                print(f"CHECK   {where} 판례 원문에 없는 날짜: {', '.join(off)} ({label})")
+        good += 1
+    return good, bad
+
+
 def main():
     missing = check = ok = 0
+    prec_ok = 0
     for path in sorted(ROOT.rglob("*.md")):
         for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            g, b = check_precedents(path, no, line)
+            prec_ok += g
+            missing += b
             for name, jo in LINK.findall(line):
                 name = urllib.parse.unquote(name)
                 text = law_text(name)
@@ -93,7 +148,7 @@ def main():
                     if bad:
                         print(f"CHECK   {where} {name} {jo} 본문에 없는 수치: {', '.join(bad)}")
                         check += 1
-    print(f"\n조문 확인 {ok}건, 없음 {missing}건, 수치 재확인 {check}건")
+    print(f"\n조문 확인 {ok}건, 판례 확인 {prec_ok}건, 없음 {missing}건, 수치 재확인 {check}건")
     return 1 if missing else 0
 
 
