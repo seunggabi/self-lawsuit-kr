@@ -31,7 +31,8 @@ def stamps(v):
     base = stamp_raw(v)
     # ponytail: 배수 적용 뒤 끝수 처리 순서는 조문에 명시가 없다. 납부 화면과 다르면 화면이 맞다.
     rows = {"소장": base, "지급명령": base / 10, "항소장": base * 1.5, "상고장": base * 2}
-    return {k: (floor100(x), floor100(x * 0.9)) for k, x in rows.items()}
+    # 전자 제출은 종이 인지액의 9/10, 100원 미만 버림(1,000원이면 900원). docs/civil/01 의 표와 같은 방법.
+    return {k: (floor100(x), int(floor100(x) * 0.9) // 100 * 100) for k, x in rows.items()}
 
 
 def interest(principal, start, end, rate):
@@ -43,7 +44,8 @@ def interest(principal, start, end, rate):
 def demo():
     assert stamps(950_000)["소장"] == (4700, 4200)
     assert stamps(20_000_000)["소장"] == (95000, 85500)
-    assert stamps(100_000)["소장"][0] == 1000
+    assert stamps(100_000)["소장"] == (1000, 900)
+    assert stamps(950_000)["지급명령"] == (1000, 900)
     assert interest(2_500_000, date(2019, 7, 1), date(2019, 12, 20), 5) == (173, 59246)
 
 
