@@ -40,6 +40,10 @@ Issue와 풀 리퀘스트는 누구나 볼 수 있고, 지워도 기록이 남�
 - 조문이나 판례에 없는 해석과 권고에는 "이 문서의 의견"이라고 적습니다.
 - 쉬운 한국어로, 한 문장에 한 가지 뜻만 담습니다.
 
+## AI와 함께 고칠 때
+
+Claude Code로 이 저장소를 열면 `improve-guide` 스킬을 쓸 수 있습니다. 원문 대조, 검수, 대화 시험을 하는 순서와 토큰을 아끼는 법이 [스킬 문서](https://github.com/seunggabi/self-lawsuit-kr/blob/main/.claude/skills/improve-guide/SKILL.md)에 있습니다. 조문과 판례 원문은 `py scripts/law.py 민법 제544조`처럼 읽습니다.
+
 ## 보내기 전에
 
 저장소 맨 위 폴더에서 두 가지 검사를 돌립니다. 파이썬만 있으면 됩니다. `py`가 없으면 `python3`을 쓰세요.
