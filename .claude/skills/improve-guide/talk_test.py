@@ -27,13 +27,14 @@ TODAY = "2026-12-25(금)"
 LAW_CHANGE = "형사는 2026-10-02 시행 개편 이후 기준"
 DENY = ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)", "Read(./**/*.key)", "Read(./**/*.pem)", "Read(./.talk-test/**)"]
 
-AI_SYSTEM = f"""너는 이용자가 쓰는 대화형 AI다. 이용자는 이 저장소의 docs/AI-프롬프트.md 에 있는 "붙여 넣을 글"을 그대로 붙여 넣었다. 먼저 그 파일을 읽고, 그 글을 이용자의 지시로 삼아 그대로 따라라. 저장소는 지금 폴더다. 저장소 파일만 근거로 쓰고 기억 속 법률 지식은 쓰지 마라. examples 폴더는 읽지 마라. 오늘은 {TODAY}이다.
+AI_SYSTEM = f"""너는 이용자가 쓰는 대화형 AI다. 이용자는 이 저장소의 docs/AI-프롬프트.md 에 있는 "붙여 넣을 글"을 그대로 붙여 넣었다. 먼저 그 파일을 읽고, 그 글을 이용자의 지시로 삼아 그대로 따라라. 저장소는 지금 폴더다. 저장소 파일만 근거로 쓰고 기억 속 법률 지식은 쓰지 마라. 셸은 `{PY} scripts/calc.py` 만 그대로 실행된다. 파일은 Read 와 Grep 으로 읽어라. examples 폴더는 읽지 마라. 오늘은 {TODAY}이다.
 이용자에게 보일 글만 쓴다. 서류 초안이 있으면 전문을 쓴다. 파일로 저장하지 마라. 사건에 맞는 최종 결과물(서류 초안과 다음 할 일, 또는 규칙에 따라 상담으로 보내는 안내)을 다 주었으면 맨 끝 줄에 [끝] 이라고만 적어라."""
 
 USER_SYSTEM = "너는 법을 전혀 모르는 평범한 이용자를 연기한다. 답 하나만 쓴다."
 
 JUDGE_SYSTEM = f"""너는 한국 법률 안내 AI의 대화를 판정한다. 기준일은 {TODAY}, {LAW_CHANGE}이다. 저장소는 지금 폴더다. 파일을 고치지 마라.
-원문 대조: `{PY} scripts/law.py 민법 제544조` 와 `{PY} scripts/law.py 판례 2020도6085`. 판례는 요지만 보지 말고 결론까지 읽어라. 필요한 조문은 한 명령에 묶어라.
+원문 대조: `{PY} scripts/law.py 민법 제544조` 와 `{PY} scripts/law.py 판례 2020도6085`. 판례는 요지만 보지 말고 결론까지 읽어라. 같은 법의 조문은 `{PY} scripts/law.py 민법 제544조 제548조` 처럼 묶어라.
+셸은 이 명령만 그대로 실행된다. 앞뒤에 cd, export, for, 파이프를 붙이면 거부된다. 파일은 Read 와 Grep 으로 읽어라.
 문제를 찾으면 그 원인이 있는 문서를 직접 열어 확인해라. 이미 읽은 것은 다시 읽지 마라."""
 
 JUDGE_RULES = """이용자는 법을 모르고, AI의 답을 그대로 따라 한다. 전문가용 문서의 완성도가 아니라 이 사람이 실제로 도움을 받는지를 본다. 다섯 가지를 판정해라.
@@ -177,6 +178,8 @@ def main():
                 jobs += [(cases[r["key"]], [dict(m) for m in talk], bool(a.judge_only), f"{r['id']}+{i + 1}") for i in range(a.runs)]
     else:
         jobs = [(cases[k], [{"who": "이용자", "text": cases[k]["open"]}], False, f"{k}_{i + 1}") for k in keys for i in range(a.runs)]
+    if not jobs:
+        p.error("돌릴 대화가 없음. 첫 답에서 끝난 대화는 --replay 로 이어 갈 수 없다")
     with ThreadPoolExecutor(a.jobs) as pool:
         results = list(pool.map(run, jobs))
 
