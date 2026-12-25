@@ -78,4 +78,4 @@ AI의 답은 이 저장소의 내용과 다를 수 있습니다. 넣은 정보�
 - 문서에서 개인정보나 권리 침해를 발견했으면 그 내용을 옮겨 적지 말고 파일 이름과 줄 번호만 적어 주세요.
 - 확인되면 고치거나 내립니다. 언제까지 처리한다고 약속하지는 못합니다.
 
-이용 허락에 관한 내용은 [LICENSE](LICENSE)와 [LICENSE-CODE](LICENSE-CODE)에 있습니다.
+이용 허락에 관한 내용은 [LICENSE](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE)와 [LICENSE-CODE](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE-CODE)에 있습니다.
