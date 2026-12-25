@@ -3,7 +3,7 @@
   "description": "한국에서 형사 고소, 민사 소송, 면허 행정심판, 개인회생·파산을 직접 준비하는 사람을 돕는 안내서. 절차, 기한, 유형별 판례 사례, 서식 예시를 AI가 읽고 함께 준비합니다. 법률 자문이 아닙니다.",
   "version": "0.2.0",
   "author": { "name": "seunggabi" },
-  "license": "CC-BY-4.0",
+  "license": "CC-BY-4.0 AND MIT",
   "repository": "https://github.com/seunggabi/self-lawsuit-kr",
   "keywords": ["korean-law", "self-representation", "legal-information", "나홀로소송", "고소장", "소장"]
 }

@@ -59,5 +59,5 @@ py scripts/verify_citations.py
 
 ## 기여한 내용의 라이선스
 
-보낸 글은 [CC BY 4.0](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE), `scripts/`의 코드는 [MIT](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE-CODE)로 공개됩니다.
+보낸 글은 [CC BY 4.0](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE), 코드(`scripts/`, `hooks/` 등)는 [MIT](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE-CODE)로 공개됩니다.
 직접 썼거나 이 조건으로 공개할 권리가 있는 것만 보내 주세요. AI를 써서 만들었으면 그렇다고 적어 주세요.

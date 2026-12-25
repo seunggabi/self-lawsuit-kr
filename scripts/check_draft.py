@@ -199,7 +199,7 @@ def read(path):
     raw = sys.stdin.buffer.read() if path == "-" else open(path, "rb").read()
     for enc in ("utf-8-sig", "cp949", "utf-16"):  # 메모장이 저장하는 꼴들
         try:
-            return raw.decode(enc)
+            return re.sub(r"(?m)^(\s*\d+)\\\.", r"\1.", raw.decode(enc))  # 문서 변환용으로 적은 "1\."
         except UnicodeError:
             pass
     raise ValueError("글자를 읽지 못했습니다. UTF-8 로 저장해 주세요")
