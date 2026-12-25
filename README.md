@@ -283,6 +283,8 @@ py scripts/check_draft.py 내서류.md
 /plugin install self-lawsuit-kr --marketplace seunggabi/self-lawsuit-kr
 ```
 
+설치한 뒤 첫 세션에서 GitHub 스타를 눌러 주실지 한 번만 묻습니다. 대신 누르거나 정보를 보내지 않습니다([훅 내용](https://github.com/seunggabi/self-lawsuit-kr/blob/main/hooks/hooks.json)).
+
 다른 AI를 쓰거나 설치하지 않으려면 아래처럼 붙여 넣습니다. 이 저장소를 AI에게 읽히고 내 사건을 같이 준비할 수 있습니다. 붙여 넣을 글은 [AI 프롬프트](docs/AI-프롬프트.md)에 있습니다.
 
 1. 파일을 읽을 수 있는 AI(Claude Code, ChatGPT, Gemini 등)에 이 저장소 주소를 주거나, 저장소를 내려받아 엽니다.
@@ -321,6 +323,12 @@ law.go.kr은 없는 조문 주소에도 정상 응답을 주므로, 링크가 �
 ## 써 보셨나요
 
 [이용 후기](https://github.com/seunggabi/self-lawsuit-kr/issues/new?template=result.yml)를 남겨 주세요. 어디까지 하셨는지, 어디서 막혔는지가 가장 큰 도움이 됩니다. 이름, 사건번호, 상대방 정보는 적지 마세요.
+
+도움이 되었으면 [GitHub 스타](https://github.com/seunggabi/self-lawsuit-kr)를 눌러 주세요. 필요한 사람이 이 안내서를 찾기 쉬워집니다.
+
+<!-- 웹페이지에서는 방문 기록이 다른 회사로 가지 않도록 그래프를 뺀다 {% comment %} -->
+[![스타 수 그래프](https://api.star-history.com/svg?repos=seunggabi/self-lawsuit-kr&type=Date)](https://star-history.com/#seunggabi/self-lawsuit-kr&Date)
+<!-- {% endcomment %} -->
 
 ## 고치는 방법
 

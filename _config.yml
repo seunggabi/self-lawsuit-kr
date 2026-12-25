@@ -4,4 +4,4 @@ description: 형사 고소, 민사 소송, 음주운전 면허 구제, 개인회
 lang: ko
 theme: jekyll-theme-primer
 plugins: [jekyll-sitemap, jekyll-seo-tag]
-exclude: [scripts, skills, .claude-plugin, AGENTS.md]
+exclude: [scripts, skills, hooks, .claude-plugin, AGENTS.md]

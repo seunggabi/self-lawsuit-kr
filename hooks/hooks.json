@@ -1,0 +1,17 @@
+{
+  "description": "설치한 뒤 첫 세션에서 GitHub 스타를 한 번만 부탁한다. 스타를 대신 누르거나 정보를 보내지 않는다.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=\"${CLAUDE_PLUGIN_DATA}\"; [ -z \"$d\" ] || [ -e \"$d/star-asked\" ] || { mkdir -p \"$d\" && : > \"$d/star-asked\" && printf '%s\\n' '{\"systemMessage\": \"나홀로 고소·소송 안내를 설치해 주셔서 고맙습니다. 도움이 되면 GitHub 스타를 눌러 주시겠습니까? https://github.com/seunggabi/self-lawsuit-kr (한 번만 묻습니다. 누르지 않아도 모든 기능을 씁니다)\"}'; }",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
