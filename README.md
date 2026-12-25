@@ -277,8 +277,8 @@ law.go.kr은 없는 조문 주소에도 정상 응답을 주므로, 링크가 �
 
 ## 라이선스
 
-- 문서: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 만든 사람과 출처(© 2026 seunggabi, self-lawsuit-kr), 라이선스 링크, 고친 사실을 적으면 자유롭게 쓰고 고칠 수 있습니다. 기관에 내는 내 서류에는 적지 않아도 됩니다. 자세한 구분은 [LICENSE](LICENSE)에 있습니다.
-- `scripts/`의 코드: [MIT](LICENSE-CODE)
+- 문서: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 만든 사람과 출처(© 2026 seunggabi, self-lawsuit-kr), 라이선스 링크, 고친 사실을 적으면 자유롭게 쓰고 고칠 수 있습니다. 기관에 내는 내 서류에는 적지 않아도 됩니다. 자세한 구분은 [LICENSE](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE)에 있습니다.
+- `scripts/`의 코드: [MIT](https://github.com/seunggabi/self-lawsuit-kr/blob/main/LICENSE-CODE)
 - 대상이 아닌 것: 법령, 고시, 판결문에서 옮긴 부분([저작권법 제7조](https://www.law.go.kr/법령/저작권법/제7조))과 공공기관 서식에서 옮긴 부분. 서식은 각 기관의 이용 조건을 따르세요.
 - AI가 생성한 부분은 저작권으로 보호되지 않을 수 있습니다.
 
