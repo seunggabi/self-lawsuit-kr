@@ -3,7 +3,8 @@
   py scripts/check_repo.py
 
 검사: 끊긴 상대 링크, 없는 제목 앵커, README 에서 연결되지 않은 문서,
-"공식 서식과 대조" 줄이 없는 서식, 대입표가 없는 사례 파일.
+"공식 서식과 대조" 줄이 없는 서식, 대입표가 없는 사례 파일,
+맨 위 "급하면 이것만" 표에 칸이 빠진 사례 파일.
 문제가 있으면 종료 코드 1.
 조문·판례 인용은 verify_citations.py 가 따로 검사한다.
 """
@@ -12,6 +13,8 @@ import os
 import re
 import sys
 
+# 사례 파일 맨 위 표에 반드시 있어야 하는 칸. 해당 없으면 "해당 없음"이라고 적는다.
+QUICK = ["첫 행동", "가장 급한 기한", "사라지는 증거", "금액 계산", "낼 곳", "유리한 제도", "상대의 흔한 반박", "흔한 함정"]
 FENCE = re.compile(r"```.*?```", re.S)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
@@ -51,6 +54,10 @@ def main():
             bad.append(f"대조 줄 없음: {f}")
         if f.startswith("cases/") and "내 사실 대입표" not in text[f]:
             bad.append(f"대입표 없음: {f}")
+        if f.startswith("cases/"):
+            for k in QUICK:
+                if f"| **{k}" not in text[f]:
+                    bad.append(f"급하면 표에 '{k}' 칸 없음: {f}")
     print("\n".join(bad))
     print(f"문서 {len(files)}개, 문제 {len(bad)}건")
     return 1 if bad else 0
