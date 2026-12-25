@@ -5,7 +5,8 @@
 검사: 끊긴 상대 링크, 없는 제목 앵커, README 에서 연결되지 않은 문서,
 "공식 서식과 대조" 줄이 없는 서식, 대입표가 없는 사례 파일,
 맨 위 "급하면 이것만" 표에 칸이 빠진 사례 파일,
-600줄이 넘는 문서와 500자가 넘는 줄(examples 제외).
+600줄이 넘는 문서와 500자가 넘는 줄(examples 제외),
+"법률 자문이 아닙니다" 문구가 없는 문서.
 문제가 있으면 종료 코드 1.
 조문·판례 인용은 verify_citations.py 가 따로 검사한다.
 """
@@ -55,6 +56,8 @@ def main():
             bad.append(f"대조 줄 없음: {f}")
         if f.startswith("cases/") and "내 사실 대입표" not in text[f]:
             bad.append(f"대입표 없음: {f}")
+        if f != "CONTRIBUTING.md" and "법률 자문이 아닙" not in text[f] and "법률 자문이 아니" not in text[f]:
+            bad.append(f"'법률 자문이 아닙니다' 문구 없음: {f}")
         if not f.startswith("examples/"):
             # 길이 상한. 내용을 넣기만 하면 찾기 어려워진다. 넘으면 나누거나 링크로 줄인다.
             lines = text[f].split("\n")
