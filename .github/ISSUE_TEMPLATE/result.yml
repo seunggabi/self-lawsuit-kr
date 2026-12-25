@@ -1,0 +1,39 @@
+name: 이용 후기
+description: 이 안내서를 보고 어디까지 하셨는지 알려 주세요
+title: "[후기] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **이 글은 누구나 볼 수 있습니다.** 이름, 전화번호, 주소, 계좌, 사건번호, 상대방 정보, 서류 사진을 적지 마세요. 진행 중인 사건의 자세한 내용도 적지 마세요.
+        사건 상담은 하지 않습니다. 상담은 [무료 창구](https://github.com/seunggabi/self-lawsuit-kr/blob/main/docs/무료-창구.md)를 보세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 일이었나요?
+      options: [형사 고소, 고소당함·형사 재판, 돈을 받는 민사, 소장·지급명령을 받음, 이혼·상속, 음주운전·면허, 개인회생·파산, 그 밖의 일]
+    validations: { required: true }
+  - type: dropdown
+    id: before
+    attributes:
+      label: 이 안내서를 보기 전에는 어떻게 할 생각이었나요?
+      options: [변호사나 법무사에게 맡기려고 했다, 혼자 하려고 했다, 포기하려고 했다, 정하지 못했다]
+    validations: { required: true }
+  - type: dropdown
+    id: after
+    attributes:
+      label: 보고 나서 어떻게 했나요?
+      options: [서류를 직접 냈다, 준비하고 있다, 변호사나 법무사에게 맡겼다, 무료 상담을 받았다, 하지 않기로 했다]
+    validations: { required: true }
+  - type: textarea
+    id: hard
+    attributes:
+      label: 막혔거나 틀린 곳이 있었나요?
+      description: 문서 이름과 막힌 곳만 적어 주세요. 사건 내용은 적지 않아도 됩니다.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 확인
+      options:
+        - label: 나와 상대방을 알아볼 수 있는 정보를 적지 않았습니다.
+          required: true

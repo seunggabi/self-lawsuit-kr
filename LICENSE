@@ -1,8 +1,10 @@
 self-lawsuit-kr 라이선스
 
+© 2026 seunggabi
+
 이 저장소는 두 가지 라이선스를 나눠 씁니다.
 
-1. 문서 (README.md, docs/, cases/, templates/, examples/ 등 글로 된 파일)
+1. 문서 (README.md, docs/, cases/, templates/, examples/, skills/ 등 글로 된 파일. AI 프롬프트와 스킬 포함)
    크리에이티브 커먼즈 저작자표시 4.0 국제 라이선스 (CC BY 4.0, Creative Commons Attribution 4.0 International)
    SPDX-License-Identifier: CC-BY-4.0
    법률 문서(한국어): https://creativecommons.org/licenses/by/4.0/legalcode.ko
@@ -16,7 +18,9 @@ self-lawsuit-kr 라이선스
 
 문서를 쓸 때
 - 상업적 이용을 포함해 복사하고, 나누고, 고칠 수 있습니다.
-- 출처("self-lawsuit-kr", https://github.com/seunggabi/self-lawsuit-kr), 라이선스 링크, 고쳤는지 여부를 적어야 합니다.
+- 만든 사람과 출처, 라이선스 링크, 고쳤는지 여부를 적어야 합니다. 이렇게 적으면 됩니다.
+  © 2026 seunggabi, self-lawsuit-kr (https://github.com/seunggabi/self-lawsuit-kr), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ko)
+- 서식을 채워 법원, 경찰 같은 기관에 내는 내 서류에는 이 표시를 적지 않아도 됩니다.
 - 이 저장소가 여러분이나 여러분의 이용을 보증하거나 후원하는 것처럼 적으면 안 됩니다.
 - 문서는 있는 그대로 제공되며 보증이 없습니다. DISCLAIMER.md 를 함께 읽으세요.
 
