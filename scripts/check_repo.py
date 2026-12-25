@@ -58,6 +58,8 @@ def main():
             bad.append(f"대입표 없음: {f}")
         if f != "CONTRIBUTING.md" and "법률 자문이 아닙" not in text[f] and "법률 자문이 아니" not in text[f]:
             bad.append(f"'법률 자문이 아닙니다' 문구 없음: {f}")
+        if f.startswith(("docs/", "cases/", "templates/", "examples/")) and not re.search(r"참고용으로만 쓰고, 내기 전에 직접 여러 번 검토해 주세요\*\*\(\[면책과 이용 조건\]", text[f][:1500]):
+            bad.append(f"맨 위에 참고용 문구와 면책 링크 없음: {f}")
         if not f.startswith("examples/"):
             # 길이 상한. 내용을 넣기만 하면 찾기 어려워진다. 넘으면 나누거나 링크로 줄인다.
             lines = text[f].split("\n")
