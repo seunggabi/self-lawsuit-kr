@@ -1,0 +1,12 @@
+{
+  "name": "self-lawsuit-kr",
+  "owner": { "name": "seunggabi" },
+  "description": "나홀로 고소·소송 안내",
+  "plugins": [
+    {
+      "name": "self-lawsuit-kr",
+      "source": "./",
+      "description": "형사 고소, 민사 소송, 고소당했을 때, 면허 처분, 개인회생·파산의 절차와 서류를 함께 준비하는 스킬"
+    }
+  ]
+}
